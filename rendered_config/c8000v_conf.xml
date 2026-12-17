@@ -1,0 +1,62 @@
+<config>
+  <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
+    <interface>
+      <GigabitEthernet>
+        <name>2</name>
+        <ip>
+          <address>
+            <primary>
+              <address>10.0.0.1</address>
+              <mask>255.255.255.252</mask>
+            </primary>
+          </address>
+        </ip>
+        <shutdown xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="remove"/>
+      </GigabitEthernet>
+      <Loopback>
+        <name>0</name>
+        <ip>
+          <address>
+            <primary>
+              <address>1.1.1.1</address>
+              <mask>255.255.255.255</mask>
+            </primary>
+          </address>
+        </ip>
+        <shutdown xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="remove"/>
+      </Loopback>
+      <Loopback>
+        <name>1</name>
+        <ip>
+          <address>
+            <primary>
+              <address>192.168.0.1</address>
+              <mask>255.255.255.0</mask>
+            </primary>
+          </address>
+        </ip>
+        <shutdown xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0" nc:operation="remove"/>
+      </Loopback>
+    </interface>
+    <router>
+      <router-ospf xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ospf">
+        <ospf>
+          <process-id>
+            <id>1</id>
+            <network>
+              <ip>10.0.0.0</ip>
+              <wildcard>0.0.0.3</wildcard>
+              <area>0</area>
+            </network>
+            <network>
+              <ip>192.168.0.0</ip>
+              <wildcard>0.0.0.255</wildcard>
+              <area>0</area>
+            </network>
+            <passive-interface><interface>Loopback0</interface><interface>Loopback1</interface></passive-interface>
+          </process-id>
+        </ospf>
+      </router-ospf>
+    </router>
+  </native>
+</config>
