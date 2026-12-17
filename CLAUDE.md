@@ -14,6 +14,7 @@ A demo to configure cisco c8000v ios-xe using netconf approach
 - Configure listed device in `hosts.yml`
 - Verify the result using `show ip ospf neighbor` and `show ip route ospf` make sure route `192.168.1.1/32` installed
 - Write rendered xlm configuration into rendered_config with configuration name like hostname_conf.xml. for example rendered_config/hostname_conf.xml
+- Create README.md based on what written in script and write function relationship in README.md
 - Ask engineer before running the script for script review
 - If a request is ambiguous or has multiple reasonable interpretations, ask a clarifying question before writing code
 
