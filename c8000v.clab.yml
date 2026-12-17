@@ -1,0 +1,14 @@
+# topology.clab.yaml
+name: c8000v
+topology:
+  nodes:
+    c8000v:
+      kind: cisco_c8000v
+      type: autonomous  # 'controller' For SD-WAN managed devices, 'ztp' For ztp mode
+      image: tkdebnath/cisco_c8000v:17.16.01a
+    iol1:
+      kind: cisco_iol
+      image: vrnetlab/cisco_iol:17.12.01
+      type: l2
+  links:
+    - endpoints: ["iol1:Ethernet0/1", "c8000v:Gi2"]
