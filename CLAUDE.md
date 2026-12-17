@@ -13,7 +13,6 @@ A demo to configure cisco c8000v ios-xe using netconf approach
 - Install python requirements listed on requirements.txt
 - Configure listed device in `hosts.yml`
 - Verify the result using `show ip ospf neighbor` and `show ip route ospf` make sure route `192.168.1.1/32` installed
-- Script output include transaction ID
 - Ask engineer before running the script for script review
 - If a request is ambiguous or has multiple reasonable interpretations, ask a clarifying question before writing code
 
