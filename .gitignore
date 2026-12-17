@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .env
 clab-c8000v/
+rendered_config/
