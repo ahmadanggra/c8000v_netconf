@@ -11,5 +11,6 @@ topology:
       kind: cisco_iol
       image: vrnetlab/cisco_iol:17.12.01
       type: l2
+      mgmt-ipv4: 172.20.20.3
   links:
     - endpoints: ["iol1:Ethernet0/1", "c8000v:Gi2"]
