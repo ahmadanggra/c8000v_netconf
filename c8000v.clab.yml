@@ -12,5 +12,10 @@ topology:
       image: vrnetlab/cisco_iol:17.12.01
       type: l2
       mgmt-ipv4: 172.20.20.3
+    ceos1:
+      kind: arista_ceos
+      image: ceos:4.34.4M
+      mgmt-ipv4: 172.20.20.4
   links:
     - endpoints: ["iol1:Ethernet0/1", "c8000v:Gi2"]
+    - endpoints: ["iol1:Ethernet0/2","ceos1:eth1"]
