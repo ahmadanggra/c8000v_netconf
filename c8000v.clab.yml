@@ -16,6 +16,17 @@ topology:
       kind: arista_ceos
       image: ceos:4.34.4M
       mgmt-ipv4: 172.20.20.4
+    xrd1:
+      kind: cisco_xrd
+      image: sbezverk/xrd-control-plane:25.2.1
+      mgmt-ipv4: 172.20.20.5
+      startup-config: xrd1.cfg
+    nxos1:
+      kind: cisco_n9kv
+      image: vrnetlab/cisco_n9kv:9300-10.5.2.F
+      mgmt-ipv4: 172.20.20.6
   links:
     - endpoints: ["iol1:Ethernet0/1", "c8000v:Gi2"]
     - endpoints: ["iol1:Ethernet0/2","ceos1:eth1"]
+    - endpoints: ["iol1:Ethernet0/3","xrd1:Gi0-0-0-0"]
+    - endpoints: ["iol1:Ethernet1/1","nxos1:Ethernet1/1"]
